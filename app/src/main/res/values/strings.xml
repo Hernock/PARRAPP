@@ -1,0 +1,79 @@
+<resources>
+    <string name="app_name">Peso Líquido</string>
+    <string name="screen_subtitle">Balança de Recebimento</string>
+    <string name="nav_calculator">Balança</string>
+    <string name="nav_history">Histórico</string>
+    <string name="nav_suppliers">Fornecedores</string>
+
+    <string name="action_clear_all">Limpar</string>
+    <string name="action_copy_summary">Copiar resumo</string>
+    <string name="action_save_weighing">Salvar pesagem</string>
+    <string name="action_new_supplier">Novo fornecedor</string>
+    <string name="action_generate_report">Gerar relatório</string>
+    <string name="action_copy_report">Copiar texto</string>
+    <string name="action_share_report">Compartilhar</string>
+    <string name="action_close">Fechar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_confirm">Confirmar</string>
+    <string name="action_save">Salvar</string>
+
+    <string name="result_card_title">Peso Líquido Final</string>
+    <string name="result_negative_warning">Atenção: a soma das taras ultrapassa o peso bruto</string>
+    <string name="result_valid_status">Cálculo em tempo real</string>
+
+    <string name="label_gross_weight">Peso Bruto (Balança)</string>
+    <string name="hint_gross_weight">Ex: 150,500</string>
+    <string name="helper_gross_weight">Leitura total exibida na balança de recebimento</string>
+
+    <string name="section_boxes_title">Tara das Caixas</string>
+    <string name="label_box_tare">Tara por caixa</string>
+    <string name="hint_box_tare">Ex: 1,500</string>
+    <string name="label_box_qty">Qtd. de caixas</string>
+
+    <string name="section_packaging_title">Tara das Embalagens</string>
+    <string name="label_packaging_tare">Tara por embalagem</string>
+    <string name="hint_packaging_tare">Ex: 25</string>
+    <string name="label_packaging_qty">Qtd. de embalagens</string>
+
+    <string name="section_supplier_title">Fornecedor e Lote</string>
+    <string name="label_supplier_name">Nome do fornecedor</string>
+    <string name="hint_supplier_name">Ex: Hortifruti Silva</string>
+    <string name="label_product_optional">Mercadoria / Lote (opcional)</string>
+    <string name="hint_product_optional">Ex: Tomate Italiano</string>
+    <string name="supplier_none_selected">Nenhum fornecedor selecionado</string>
+
+    <string name="breakdown_title">Detalhamento da Pesagem</string>
+    <string name="breakdown_gross">Peso bruto</string>
+    <string name="breakdown_boxes_tare">Tara das caixas</string>
+    <string name="breakdown_packaging_tare">Tara das embalagens</string>
+    <string name="breakdown_total_tare">Total de taras descontadas</string>
+    <string name="breakdown_net_weight">Peso líquido final</string>
+
+    <string name="unit_kg">kg</string>
+    <string name="unit_g">g</string>
+
+    <string name="suppliers_empty_title">Nenhum fornecedor salvo</string>
+    <string name="suppliers_empty_desc">Salve pesagens na aba Balança para organizar os recebimentos por fornecedor e gerar relatórios Unicode.</string>
+    <string name="supplier_no_weighings">Nenhuma pesagem salva ainda para este fornecedor.</string>
+    <string name="report_dialog_title">Relatório</string>
+    <string name="report_style_detailed">Detalhado</string>
+    <string name="report_style_summary">Resumido</string>
+    <string name="action_send_whatsapp">Enviar no WhatsApp</string>
+
+    <string name="cd_clear_field">Limpar campo</string>
+    <string name="cd_decrement_qty">Diminuir quantidade</string>
+    <string name="cd_increment_qty">Aumentar quantidade</string>
+    <string name="cd_scale_icon">Ícone de balança</string>
+    <string name="cd_delete_weighing">Excluir pesagem</string>
+    <string name="cd_delete_supplier">Excluir fornecedor</string>
+    <string name="cd_expand_supplier">Expandir pesagens</string>
+
+    <string name="msg_copied_clipboard">Resumo copiado para a área de transferência</string>
+    <string name="msg_report_copied">Relatório Unicode copiado! Cole onde quiser.</string>
+    <string name="msg_saved_for_supplier">Pesagem salva para %1$s</string>
+
+    <string name="developer_name">PARRAPP</string>
+    <string name="developer_credit">Desenvolvido por PARRAPP</string>
+    <string name="about_app_title">Sobre o aplicativo</string>
+    <string name="cd_about_app">Sobre o aplicativo e desenvolvedor</string>
+</resources>

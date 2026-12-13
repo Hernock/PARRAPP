@@ -1,0 +1,6 @@
+{
+  "name": "Peso Líquido",
+  "description": "Calculadora de peso líquido em tempo real para balança de recebimento de mercadorias, com cálculo automático de tara de caixas e embalagens.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
