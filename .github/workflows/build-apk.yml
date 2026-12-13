@@ -3,6 +3,8 @@ name: Build APK
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - '**.md'
   workflow_dispatch:
 
 permissions:
@@ -44,4 +46,4 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release delete apk-latest --yes --cleanup-tag || true
-          gh release create apk-latest PesoLiquido.apk --title "APK Peso Líquido" --notes "APK de debug gerado automaticamente."
+          gh release create apk-latest PesoLiquido.apk --title "APK Peso Líquido" --notes-file RELEASE_NOTES.md
