@@ -103,13 +103,26 @@ class WeighingViewModel(
   }
 
   fun onBoxTareChanged(raw: String) {
-    val maxDecimals = if (_uiState.value.boxTareUnit == WeightUnit.KG) 3 else 1
-    val sanitized = WeighingCalculator.sanitizeDecimalInput(raw, maxDecimals = maxDecimals)
+    val sanitized = if (_uiState.value.boxTareUnit == WeightUnit.KG) {
+      WeighingCalculator.sanitizeDecimalInput(raw, maxDecimals = 3)
+    } else {
+      WeighingCalculator.sanitizeIntegerInput(raw, maxDigits = 6)
+    }
     _uiState.update { it.copy(boxTareInput = sanitized).withRecalculated() }
   }
 
   fun onBoxTareUnitChanged(unit: WeightUnit) {
-    _uiState.update { it.copy(boxTareUnit = unit).withRecalculated() }
+    _uiState.update { state ->
+      val updatedInput = if (unit == WeightUnit.GRAMS && (state.boxTareInput.contains(',') || state.boxTareInput.contains('.'))) {
+        WeighingCalculator.sanitizeIntegerInput(
+          state.boxTareInput.substringBefore(',').substringBefore('.'),
+          maxDigits = 6,
+        )
+      } else {
+        state.boxTareInput
+      }
+      state.copy(boxTareUnit = unit, boxTareInput = updatedInput).withRecalculated()
+    }
   }
 
   fun onBoxCountChanged(raw: String) {
@@ -126,13 +139,26 @@ class WeighingViewModel(
   }
 
   fun onPackagingTareChanged(raw: String) {
-    val maxDecimals = if (_uiState.value.packagingTareUnit == WeightUnit.KG) 3 else 1
-    val sanitized = WeighingCalculator.sanitizeDecimalInput(raw, maxDecimals = maxDecimals)
+    val sanitized = if (_uiState.value.packagingTareUnit == WeightUnit.KG) {
+      WeighingCalculator.sanitizeDecimalInput(raw, maxDecimals = 3)
+    } else {
+      WeighingCalculator.sanitizeIntegerInput(raw, maxDigits = 6)
+    }
     _uiState.update { it.copy(packagingTareInput = sanitized).withRecalculated() }
   }
 
   fun onPackagingTareUnitChanged(unit: WeightUnit) {
-    _uiState.update { it.copy(packagingTareUnit = unit).withRecalculated() }
+    _uiState.update { state ->
+      val updatedInput = if (unit == WeightUnit.GRAMS && (state.packagingTareInput.contains(',') || state.packagingTareInput.contains('.'))) {
+        WeighingCalculator.sanitizeIntegerInput(
+          state.packagingTareInput.substringBefore(',').substringBefore('.'),
+          maxDigits = 6,
+        )
+      } else {
+        state.packagingTareInput
+      }
+      state.copy(packagingTareUnit = unit, packagingTareInput = updatedInput).withRecalculated()
+    }
   }
 
   fun onPackagingCountChanged(raw: String) {

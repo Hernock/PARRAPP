@@ -300,7 +300,7 @@ fun TareSectionCard(
           singleLine = true,
           shape = RoundedCornerShape(14.dp),
           keyboardOptions = KeyboardOptions(
-            keyboardType = KeyboardType.Decimal,
+            keyboardType = if (tareUnit == WeightUnit.KG) KeyboardType.Decimal else KeyboardType.Number,
             imeAction = ImeAction.Next,
           ),
           keyboardActions = KeyboardActions(

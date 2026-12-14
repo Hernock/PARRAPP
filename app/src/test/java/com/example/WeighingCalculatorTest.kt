@@ -235,6 +235,35 @@ class WeighingCalculatorTest {
   }
 
   @Test
+  fun `tare input rejects dots and commas in grams mode and allows them in kg mode`() {
+    val store = FakeSupplierWeighingStore()
+    val vm = WeighingViewModel(store)
+
+    // Packaging defaults to GRAMS
+    vm.onPackagingTareChanged("25,5")
+    assertEquals("255", vm.uiState.value.packagingTareInput)
+    vm.onPackagingTareChanged("25.8")
+    assertEquals("258", vm.uiState.value.packagingTareInput)
+
+    // Switch packaging to KG -> decimals allowed
+    vm.onPackagingTareUnitChanged(WeightUnit.KG)
+    vm.onPackagingTareChanged("1.25")
+    assertEquals("1,25", vm.uiState.value.packagingTareInput)
+
+    // Switch back to GRAMS -> decimal part stripped cleanly
+    vm.onPackagingTareUnitChanged(WeightUnit.GRAMS)
+    assertEquals("1", vm.uiState.value.packagingTareInput)
+
+    // Box defaults to KG -> decimals allowed; switching to GRAMS rejects dots/commas
+    vm.onBoxTareChanged("1,5")
+    assertEquals("1,5", vm.uiState.value.boxTareInput)
+    vm.onBoxTareUnitChanged(WeightUnit.GRAMS)
+    assertEquals("1", vm.uiState.value.boxTareInput)
+    vm.onBoxTareChanged("120,5")
+    assertEquals("1205", vm.uiState.value.boxTareInput)
+  }
+
+  @Test
   fun `date range helper computes local bounds accurately for presets and utc picker`() {
     val saoPauloTz = TimeZone.getTimeZone("America/Sao_Paulo")
     val refCal = Calendar.getInstance(saoPauloTz).apply {

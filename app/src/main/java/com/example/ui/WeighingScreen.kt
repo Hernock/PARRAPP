@@ -79,6 +79,7 @@ import com.example.data.AppDatabase
 import com.example.data.SupplierWithWeighings
 import com.example.data.WeighingRepository
 import com.example.model.AppTab
+import com.example.model.WeightUnit
 import com.example.model.WeighingUiState
 import com.example.ui.components.BreakdownCard
 import com.example.ui.components.GrossWeightCard
@@ -693,7 +694,7 @@ private fun InputsColumnContent(
     icon = Icons.Rounded.Inventory2,
     accentColor = BoxTareAccent,
     tareInput = uiState.boxTareInput,
-    tareHint = stringResource(R.string.hint_box_tare),
+    tareHint = if (uiState.boxTareUnit == WeightUnit.KG) stringResource(R.string.hint_box_tare) else "Ex: 1500",
     tareLabel = stringResource(R.string.label_box_tare),
     tareUnit = uiState.boxTareUnit,
     countInput = uiState.boxCountInput,
@@ -714,7 +715,7 @@ private fun InputsColumnContent(
     icon = Icons.Rounded.Layers,
     accentColor = PackagingTareAccent,
     tareInput = uiState.packagingTareInput,
-    tareHint = stringResource(R.string.hint_packaging_tare),
+    tareHint = if (uiState.packagingTareUnit == WeightUnit.GRAMS) stringResource(R.string.hint_packaging_tare) else "Ex: 0,025",
     tareLabel = stringResource(R.string.label_packaging_tare),
     tareUnit = uiState.packagingTareUnit,
     countInput = uiState.packagingCountInput,

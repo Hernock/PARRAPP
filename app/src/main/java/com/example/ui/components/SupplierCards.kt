@@ -258,7 +258,7 @@ fun SuppliersListPane(
       horizontalArrangement = Arrangement.SpaceBetween,
       verticalAlignment = Alignment.CenterVertically,
     ) {
-      Column {
+      Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
         Text(
           text = "Fornecedores Salvos",
           style = MaterialTheme.typography.headlineSmall,
@@ -274,15 +274,20 @@ fun SuppliersListPane(
       Button(
         onClick = onAddNewSupplierClick,
         modifier = Modifier.minimumInteractiveComponentSize().testTag("add_supplier_button"),
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(10.dp),
+        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
       ) {
         Icon(
           imageVector = Icons.Rounded.Add,
           contentDescription = null,
-          modifier = Modifier.size(18.dp),
+          modifier = Modifier.size(16.dp),
         )
-        Spacer(modifier = Modifier.width(6.dp))
-        Text(text = stringResource(R.string.action_new_supplier))
+        Spacer(modifier = Modifier.width(4.dp))
+        Text(
+          text = stringResource(R.string.action_new_supplier),
+          style = MaterialTheme.typography.labelMedium,
+          maxLines = 1,
+        )
       }
     }
     }
