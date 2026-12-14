@@ -35,9 +35,11 @@ Desconta automaticamente a tara de caixas e embalagens, organiza as pesagens por
 - **Copie o resumo** ou **salve a pesagem** com um toque.
 
 ### Aba Histórico
-- Todas as pesagens salvas em um só lugar.
-- **Busca** por texto, filtro por **fornecedor** e filtro por **período**.
-- Exclusão de pesagens individuais.
+- Todas as pesagens salvas em um **banco de dados local**, dentro do próprio aparelho. Funciona offline e os registros continuam ali depois de fechar o app.
+- **Busca** por fornecedor, mercadoria ou data (dd/mm).
+- Filtro por **data** (hoje, ontem e outros períodos) e por **fornecedor**.
+- Total das pesagens encontradas, com bruto e líquido somados.
+- Cada pesagem pode ser copiada, virar relatório ou ser excluída.
 
 ### Aba Fornecedores
 - Cadastro de fornecedores com as pesagens agrupadas por cada um.
