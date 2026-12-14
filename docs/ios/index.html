@@ -125,6 +125,8 @@ main{flex:1;min-width:0;position:relative;display:flex;flex-direction:column}
 .btn.out:disabled{background:transparent;box-shadow:inset 0 0 0 1px var(--disabledBg)}
 .btn.full{width:100%}
 .btn.flex{flex:1}
+.btn.compact{height:34px;padding:0 12px;border-radius:10px;font-size:13px;line-height:18px;gap:4px;flex:none;position:relative}
+.btn.compact::after{content:"";position:absolute;inset:-5px -2px}
 .btnrow{display:flex;gap:10px}
 .btnrow.g8{gap:8px}
 .chips{display:flex;gap:8px;align-items:center;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:1px 0}
@@ -315,11 +317,11 @@ main{flex:1;min-width:0;position:relative;display:flex;flex-direction:column}
       <section class="tab" id="tab-suppliers">
         <div class="scroll"><div class="pane w760">
           <div class="row between gap10">
-            <div class="grow">
+            <div class="grow" style="min-width:0;padding-right:8px">
               <div class="headline">Fornecedores Salvos</div>
               <div class="body-s muted" id="supCount"></div>
             </div>
-            <button class="btn" data-act="newSupplier" id="btAddSup"></button>
+            <button class="btn compact" data-act="newSupplier" id="btAddSup"></button>
           </div>
           <div id="supList" style="display:flex;flex-direction:column;gap:12px"></div>
           <div class="footer dev">Desenvolvido por PARRAPP</div>
@@ -366,8 +368,8 @@ function sanitizeDecimal(input,maxDec){
   }
   return out;
 }
-function sanitizeInt(input){
-  var d=input.replace(/\D/g,'').slice(0,5);
+function sanitizeInt(input,maxDigits){
+  var d=input.replace(/\D/g,'').slice(0,maxDigits||5);
   var t=d.replace(/^0+/,'');
   return t||(d?'0':'');
 }
@@ -648,6 +650,9 @@ function renderTares(){
     var u=S[k+'Unit'];
     document.querySelectorAll('[data-unitgroup="'+k+'"] button').forEach(function(b){b.classList.toggle('on',b.dataset.unit===u);});
     $('suf-'+k+'Tare').textContent=UNITS[u].label;
+    var ti=$('in-'+k+'Tare'),kg=u==='kg';
+    ti.setAttribute('inputmode',kg?'decimal':'numeric');
+    ti.placeholder=k==='box'?(kg?'Ex: 1,500':'Ex: 1500'):(kg?'Ex: 0,025':'Ex: 25');
     $('dec-'+k).disabled=parseCount(S[k+'Count'])<=0;
   });
 }
@@ -748,7 +753,7 @@ function renderHistory(){
 function renderSuppliers(){
   var sups=sortedSuppliers();
   $('supCount').textContent=sups.length+' fornecedor(es) cadastrado(s)';
-  $('btAddSup').innerHTML=ic('add_r',18)+'Novo fornecedor';
+  $('btAddSup').innerHTML=ic('add_r',16)+'Novo fornecedor';
   var list=$('supList');
   if(!sups.length){
     list.innerHTML='<div class="card" style="padding:24px"><div class="empty"><div class="big">'+ic('business_r',28)+'</div>'+
@@ -905,13 +910,20 @@ function onInput(id,raw){
   switch(id){
     case 'product':S.product=raw.slice(0,60);v=S.product;break;
     case 'gross':S.gross=v=sanitizeDecimal(raw,3);break;
-    case 'boxTare':S.boxTare=v=sanitizeDecimal(raw,S.boxUnit==='kg'?3:1);break;
-    case 'packTare':S.packTare=v=sanitizeDecimal(raw,S.packUnit==='kg'?3:1);break;
+    case 'boxTare':S.boxTare=v=S.boxUnit==='kg'?sanitizeDecimal(raw,3):sanitizeInt(raw,6);break;
+    case 'packTare':S.packTare=v=S.packUnit==='kg'?sanitizeDecimal(raw,3):sanitizeInt(raw,6);break;
     case 'boxCount':S.boxCount=v=sanitizeInt(raw);break;
     case 'packCount':S.packCount=v=sanitizeInt(raw);break;
     default:return;
   }
   setField(id,v);renderCalc();
+}
+function setTareUnit(key,unit){
+  var f=key+'Tare',cur=S[f]||'';
+  if(unit==='g'&&(cur.indexOf(',')>=0||cur.indexOf('.')>=0)){
+    S[f]=sanitizeInt(cur.split(',')[0].split('.')[0],6);setField(f,S[f]);
+  }
+  S[key+'Unit']=unit;renderCalc();
 }
 var ORDER=['product','gross','boxTare','boxCount','packTare','packCount'];
 
@@ -934,7 +946,7 @@ document.addEventListener('click',function(e){
   var d=b.dataset;
   if(d.tab){setTab(d.tab);return;}
   if(d.clear){var id=d.clear;onInput(id,'');return;}
-  if(d.unit){S[d.key+'Unit']=d.unit;renderCalc();return;}
+  if(d.unit){setTareUnit(d.key,d.unit);return;}
   if(d.step){var k=d.key+'Count',n=Math.max(0,Math.min(99999,parseCount(S[k])+Number(d.step)));S[k]=n===0?'':String(n);setField(k,S[k]);renderCalc();return;}
   if(d.supchip){var sid=Number(d.supchip);S.supplierId=S.supplierId===sid?null:sid;renderCalc();return;}
   if(d.preset){S.hPreset=d.preset;S.hCustomIso=null;S.hCustomLabel=null;renderHistory();return;}

@@ -1,4 +1,4 @@
-const CACHE = 'peso-liquido-v2';
+const CACHE = 'peso-liquido-v3';
 const ARQUIVOS = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png',
   './fonts/plus_jakarta_sans.ttf', './fonts/jetbrains_mono.ttf'];
 self.addEventListener('install', e => {
