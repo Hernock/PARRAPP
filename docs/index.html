@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Peso Líquido — calculadora para balança de recebimento</title>
-<meta name="description" content="App Android que calcula o peso líquido em tempo real, descontando a tara de caixas e embalagens. Histórico, fornecedores e relatórios para WhatsApp. Download grátis.">
+<meta name="description" content="App para Android e iPhone que calcula o peso líquido em tempo real, descontando a tara de caixas e embalagens. Histórico, fornecedores e relatórios para WhatsApp. Download grátis.">
 <meta name="theme-color" content="#0B6E4F">
-<meta property="og:title" content="Peso Líquido para Android">
-<meta property="og:description" content="Peso bruto menos taras, em tempo real. Baixe o APK grátis.">
+<meta property="og:title" content="Peso Líquido para Android e iPhone">
+<meta property="og:description" content="Peso bruto menos taras, em tempo real. Baixe o APK no Android ou instale no iPhone.">
 <meta property="og:type" content="website">
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -48,6 +48,10 @@ h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.05;letter-spacing:-.03em;fon
 .cta:hover{background:var(--emerald-dark);color:#fff}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .cta{color:#022c22}:root:not([data-theme="light"]) .cta:hover{color:#022c22;background:#6EE7B7}}
 .cta svg{width:22px;height:22px}
+.botoes-cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta.sec{background:transparent;color:var(--emerald-dark);box-shadow:inset 0 0 0 2px var(--emerald)}
+.cta.sec:hover{background:var(--emerald-soft);color:var(--emerald-dark)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .cta.sec{color:#6EE7B7;background:transparent}:root:not([data-theme="light"]) .cta.sec:hover{color:#6EE7B7;background:rgba(110,231,183,.12)}}
 .meta{margin:14px 0 0;font-size:.92rem;color:var(--muted)}
 
 /* sections */
@@ -101,11 +105,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     <div>
       <h1>Peso bruto menos tara, na hora.</h1>
       <p class="lead">App para a balança de recebimento. Digite a leitura, informe caixas e embalagens, e o peso líquido aparece sozinho. Salve por fornecedor e envie o relatório pelo WhatsApp.</p>
+      <div class="botoes-cta">
       <a class="cta" href="https://github.com/Hernock/PARRAPP/releases/download/apk-latest/PesoLiquido.apk" download>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
         Baixar para Android
       </a>
-      <p class="meta">Grátis, 17 MB. Android 7.0 ou superior.</p>
+      <a class="cta sec" href="ios/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+        Abrir no iPhone
+      </a>
+      </div>
+      <p class="meta">Android: grátis, 17 MB, Android 7.0 ou superior. iPhone: abre no Safari e instala na Tela de Início, sem App Store.</p>
     </div>
 
     <figure class="phone"><img src="img/balanca-preenchida.jpg" width="540" height="1089" alt="Tela Balança do app mostrando peso líquido final de 748,728 kg, com rendimento de 99,4%, fornecedor, peso bruto e taras"></figure>
@@ -183,7 +193,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   </section>
 
   <section class="block" aria-labelledby="t-inst">
-    <h2 class="s" id="t-inst">Como instalar</h2>
+    <h2 class="s" id="t-inst">Como instalar no Android</h2>
     <ol class="steps">
       <li><div><strong>Baixe o arquivo</strong>Toque em “Baixar para Android” no celular.</div></li>
       <li><div><strong>Abra o PesoLiquido.apk</strong>Ele fica na pasta Downloads ou na barra de notificações.</div></li>
@@ -191,6 +201,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
       <li><div><strong>Toque em Instalar</strong>Depois é só abrir o Peso Líquido.</div></li>
     </ol>
     <p class="note">O app funciona sem internet, não pede permissões e guarda os dados só no seu aparelho. Esta é uma versão de teste, assinada com chave de depuração, por isso o Android mostra o aviso de instalação.</p>
+  </section>
+
+  <section class="block" aria-labelledby="t-ios">
+    <h2 class="s" id="t-ios">Como instalar no iPhone</h2>
+    <ol class="steps">
+      <li><div><strong>Abra no Safari</strong>Toque em “Abrir no iPhone” ou acesse hernock.github.io/PARRAPP/ios/ pelo Safari.</div></li>
+      <li><div><strong>Toque em Compartilhar</strong>É o ícone do quadrado com uma seta para cima, na barra do Safari.</div></li>
+      <li><div><strong>Escolha Adicionar à Tela de Início</strong>Confirme o nome Peso Líquido e toque em Adicionar.</div></li>
+      <li><div><strong>Abra pelo ícone</strong>O app abre em tela cheia e funciona sem internet depois do primeiro acesso.</div></li>
+    </ol>
+    <p class="note">No iPhone, as pesagens ficam guardadas no Safari do aparelho. Se você limpar os dados dos sites, o histórico é apagado.</p>
   </section>
 </div>
 </main>

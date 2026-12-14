@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Peso Líquido">
+<meta name="theme-color" content="#0B6E4F">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-180.png">
+<title>Peso Líquido</title>
+<style>
+:root{
+  --verde:#0B6E4F; --verde-esc:#07503a; --verde-cl:#e3f1ec;
+  --fundo:#f1f4f2; --cartao:#ffffff; --texto:#17211c; --suave:#5b6a62; --linha:#dce4df;
+  --alerta:#c0392b; --ouro:#f6c344;
+  --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;background:var(--fundo);color:var(--texto);
+  display:flex;flex-direction:column;overflow:hidden;-webkit-text-size-adjust:100%}
+.topo{background:var(--verde);color:#fff;padding:calc(var(--safe-t) + 10px) 16px 10px;display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.topo img{width:30px;height:30px;border-radius:8px}
+.topo h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.2px}
+main{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 14px 24px}
+.aba{display:none}.aba.ativa{display:block}
+nav{flex:0 0 auto;display:flex;background:#fff;border-top:1px solid var(--linha);padding-bottom:var(--safe-b)}
+nav button{flex:1;border:0;background:none;padding:8px 4px 7px;font:inherit;font-size:11px;color:var(--suave);display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
+nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button.ativa{color:var(--verde);font-weight:600}
+.badge{position:absolute;top:3px;left:calc(50% + 6px);background:var(--alerta);color:#fff;border-radius:9px;min-width:18px;height:18px;font-size:11px;font-weight:700;display:none;align-items:center;justify-content:center;padding:0 5px}
+
+.painel{background:var(--verde);color:#fff;border-radius:18px;padding:16px 18px 14px;margin-bottom:12px}
+.painel .rot{font-size:13px;opacity:.85}
+.painel .grande{font-size:42px;font-weight:700;line-height:1.1;margin:2px 0;font-variant-numeric:tabular-nums;word-break:break-all}
+.painel .linha{display:flex;justify-content:space-between;font-size:14px;opacity:.95;margin-top:4px}
+.painel.aviso .grande{font-size:28px}
+.painel.neg{background:var(--alerta)}
+.cartao{background:var(--cartao);border-radius:16px;padding:14px;margin-bottom:12px;border:1px solid var(--linha)}
+.cartao h2{font-size:15px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline}
+.cartao h2 small{font-weight:600;color:var(--verde);font-size:13px}
+label.campo{display:block;font-size:13px;color:var(--suave);margin:0 0 10px}
+label.campo:last-child{margin-bottom:0}
+input,select{font:inherit;font-size:16px;width:100%;margin-top:4px;padding:11px 12px;border:1px solid var(--linha);border-radius:12px;background:#fff;color:var(--texto);-webkit-appearance:none;appearance:none}
+input:focus,select:focus{outline:2px solid var(--verde);outline-offset:-1px;border-color:var(--verde)}
+select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1.5l5 5 5-5' fill='none' stroke='%235b6a62' stroke-width='1.8' stroke-linecap='round'/></svg>");background-repeat:no-repeat;background-position:right 12px center;padding-right:30px}
+.peso input{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.tara{display:grid;grid-template-columns:1fr 78px;gap:8px;align-items:end;margin-bottom:10px}
+.qtd{display:flex;align-items:center;gap:8px;margin-top:2px}
+.qtd .rot{font-size:13px;color:var(--suave);flex:1}
+.qtd button{width:44px;height:44px;border-radius:12px;border:1px solid var(--linha);background:var(--verde-cl);color:var(--verde-esc);font-size:24px;font-weight:600;line-height:1}
+.qtd input{width:70px;margin:0;text-align:center;font-weight:700}
+.blocos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.blocos div{background:var(--verde-cl);border-radius:12px;padding:8px 6px;text-align:center}
+.blocos b{display:block;font-size:14px;font-variant-numeric:tabular-nums}
+.blocos span{font-size:11px;color:var(--suave)}
+.barra{height:10px;border-radius:5px;background:#f0d9d5;overflow:hidden;margin-bottom:4px}
+.barra i{display:block;height:100%;background:var(--verde);width:0;transition:width .25s}
+.leg{font-size:12px;color:var(--suave)}
+.conta div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--linha);font-size:14px}
+.conta div:last-child{border:0;font-weight:700;color:var(--verde-esc);font-size:15px}
+.conta span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.botoes{display:flex;gap:8px;margin-top:12px}
+.botoes button,.btn{flex:1;border:0;border-radius:12px;padding:13px 10px;font:inherit;font-size:15px;font-weight:600;background:var(--verde-cl);color:var(--verde-esc)}
+.botoes .p,.btn.p{background:var(--verde);color:#fff}
+.botoes .perigo,.btn.perigo{background:#fbe9e6;color:var(--alerta)}
+.botoes button:active,.btn:active{filter:brightness(.92)}
+.limpar{width:100%;margin-bottom:12px}
+.vazio{text-align:center;color:var(--suave);padding:30px 10px;font-size:14px;line-height:1.5}
+.filtros{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.filtros input{grid-column:1/3;margin:0}
+.filtros select{margin:0}
+.item{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:12px 14px;margin-bottom:10px}
+.item .cab{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.item .cab b{font-size:16px}
+.item .cab span{font-size:12px;color:var(--suave);white-space:nowrap}
+.item .merc{font-size:13px;color:var(--suave);margin:2px 0 6px}
+.item .liq{font-size:20px;font-weight:700;color:var(--verde-esc);font-variant-numeric:tabular-nums}
+.item .miudo{font-size:13px;color:var(--suave);line-height:1.5;margin-top:4px}
+.item .botoes{margin-top:10px}
+.item .botoes button{padding:10px 6px;font-size:14px}
+details.forn{background:#fff;border:1px solid var(--linha);border-radius:16px;margin-bottom:10px;overflow:hidden}
+details.forn summary{list-style:none;padding:13px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+details.forn summary::-webkit-details-marker{display:none}
+details.forn summary b{font-size:16px}
+details.forn summary small{display:block;color:var(--suave);font-size:12px;margin-top:2px}
+details.forn summary .seta{transition:transform .2s;color:var(--suave)}
+details.forn[open] summary .seta{transform:rotate(90deg)}
+details.forn .corpo{padding:0 14px 14px}
+.sub{font-size:13px;color:var(--suave);padding:6px 0;border-top:1px solid var(--linha)}
+.sub b{color:var(--texto)}
+.fundo-modal{position:fixed;inset:0;background:rgba(10,20,15,.5);display:flex;align-items:flex-end;z-index:20}
+.modal{background:#fff;width:100%;max-height:88%;overflow-y:auto;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + var(--safe-b))}
+.modal h3{margin:0 0 10px;font-size:17px}
+.seg{display:flex;background:var(--verde-cl);border-radius:12px;padding:3px;margin-bottom:10px}
+.seg button{flex:1;border:0;background:none;border-radius:10px;padding:9px;font:inherit;font-size:14px;font-weight:600;color:var(--verde-esc)}
+.seg button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+pre.relato{white-space:pre-wrap;word-wrap:break-word;font:14px/1.5 -apple-system,"Helvetica Neue",Arial,sans-serif;background:#f6f8f7;border:1px solid var(--linha);border-radius:12px;padding:12px;margin:0 0 4px;user-select:text;-webkit-user-select:text}
+.toast{position:fixed;left:50%;bottom:calc(80px + var(--safe-b));transform:translateX(-50%) translateY(20px);background:#17211c;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:40;max-width:90%;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.dica{background:var(--ouro);color:#3b2d00;border-radius:14px;padding:11px 14px;margin-bottom:12px;font-size:14px;line-height:1.45;display:none;justify-content:space-between;gap:10px;align-items:flex-start}
+.dica button{border:0;background:none;font-size:20px;line-height:1;color:#3b2d00;padding:0 2px}
+@media (prefers-color-scheme:dark){
+  :root{--fundo:#0f1613;--cartao:#18211d;--texto:#e8efeb;--suave:#9aaba2;--linha:#2a3832;--verde-cl:#1d3a30;--verde-esc:#8fd9bb}
+  nav,.item,details.forn,.modal{background:#18211d}
+  input,select{background:#101815;color:var(--texto)}
+  .seg button.on{background:#2a3832;color:#fff}
+  pre.relato{background:#101815}
+  .botoes .perigo,.btn.perigo{background:#3a1d19}
+  .barra{background:#3a2420}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="topo"><img src="icon-180.png" alt=""><h1>Peso Líquido</h1></header>
+
+<main>
+  <div class="dica" id="dica">
+    <span>Para instalar no iPhone: toque em <b>Compartilhar</b> (o quadrado com a seta) e escolha <b>Adicionar à Tela de Início</b>.</span>
+    <button id="fechaDica" aria-label="Fechar dica">×</button>
+  </div>
+
+  <!-- BALANÇA -->
+  <section class="aba ativa" id="aba-balanca">
+    <div class="painel" id="painel">
+      <div class="rot">Peso líquido final</div>
+      <div class="grande" id="pLiq">0,000 kg</div>
+      <div class="linha"><span id="pGr">0 g</span><span id="pRend">Aguardando peso</span></div>
+    </div>
+
+    <div class="cartao">
+      <label class="campo">Fornecedor
+        <input id="fornecedor" list="listaForn" autocomplete="off" autocapitalize="words" placeholder="Nome de quem entregou">
+        <datalist id="listaForn"></datalist>
+      </label>
+      <label class="campo">Mercadoria ou lote (opcional)
+        <input id="mercadoria" autocomplete="off" placeholder="Ex.: Tomate, lote 42">
+      </label>
+      <label class="campo peso">Peso bruto (kg)
+        <input id="bruto" inputmode="decimal" autocomplete="off" placeholder="0,000">
+      </label>
+    </div>
+
+    <div class="cartao">
+      <h2>Tara das caixas <small id="tCxTot"></small></h2>
+      <div class="tara">
+        <label class="campo" style="margin:0">Peso de cada caixa
+          <input id="cxV" inputmode="decimal" autocomplete="off" placeholder="0,000">
+        </label>
+        <label class="campo" style="margin:0">Unidade
+          <select id="cxU"><option value="kg">kg</option><option value="g">g</option></select>
+        </label>
+      </div>
+      <div class="qtd"><span class="rot">Quantidade de caixas</span>
+        <button data-alvo="cxQ" data-passo="-1" aria-label="Menos uma caixa">−</button>
+        <input id="cxQ" inputmode="numeric" value="0" aria-label="Quantidade de caixas">
+        <button data-alvo="cxQ" data-passo="1" aria-label="Mais uma caixa">+</button>
+      </div>
+    </div>
+
+    <div class="cartao">
+      <h2>Tara das embalagens <small id="tEmTot"></small></h2>
+      <div class="tara">
+        <label class="campo" style="margin:0">Peso de cada embalagem
+          <input id="emV" inputmode="decimal" autocomplete="off" placeholder="0">
+        </label>
+        <label class="campo" style="margin:0">Unidade
+          <select id="emU"><option value="g">g</option><option value="kg">kg</option></select>
+        </label>
+      </div>
+      <div class="qtd"><span class="rot">Quantidade de embalagens</span>
+        <button data-alvo="emQ" data-passo="-1" aria-label="Menos uma embalagem">−</button>
+        <input id="emQ" inputmode="numeric" value="0" aria-label="Quantidade de embalagens">
+        <button data-alvo="emQ" data-passo="1" aria-label="Mais uma embalagem">+</button>
+      </div>
+    </div>
+
+    <div class="cartao">
+      <div class="blocos">
+        <div><b id="bBruto">0,000</b><span>Bruto (kg)</span></div>
+        <div><b id="bCx">0,000</b><span>Caixas (kg)</span></div>
+        <div><b id="bEm">0,000</b><span>Embalagens (kg)</span></div>
+      </div>
+      <div class="barra"><i id="barra"></i></div>
+      <div class="leg" id="legBarra">Mercadoria: 0% do peso bruto</div>
+    </div>
+
+    <div class="cartao">
+      <h2>Detalhamento da pesagem</h2>
+      <div class="conta" id="conta"></div>
+      <div class="botoes">
+        <button id="btCopiar">Copiar</button>
+        <button class="p" id="btSalvar">Salvar</button>
+      </div>
+    </div>
+
+    <button class="btn perigo limpar" id="btLimpar">Limpar tudo</button>
+  </section>
+
+  <!-- HISTÓRICO -->
+  <section class="aba" id="aba-historico">
+    <div class="filtros">
+      <input id="busca" type="search" placeholder="Buscar fornecedor, mercadoria ou data (dd/mm)" autocomplete="off">
+      <select id="fData" aria-label="Filtrar por data">
+        <option value="todas">Todas as datas</option><option value="hoje">Hoje</option><option value="ontem">Ontem</option>
+        <option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option>
+      </select>
+      <select id="fForn" aria-label="Filtrar por fornecedor"><option value="">Todos os fornecedores</option></select>
+    </div>
+    <div class="painel" id="hTotal"></div>
+    <div id="hLista"></div>
+  </section>
+
+  <!-- FORNECEDORES -->
+  <section class="aba" id="aba-fornecedores">
+    <button class="btn p limpar" id="btNovoForn">Novo fornecedor</button>
+    <div id="fLista"></div>
+  </section>
+</main>
+
+<nav>
+  <button class="ativa" data-aba="balanca">
+    <svg viewBox="0 0 24 24"><path d="M12 4v15M6 20h12M5 7h14M5 7l-3 7a3 3 0 0 0 6 0L5 7zM19 7l-3 7a3 3 0 0 0 6 0l-3-7z"/></svg>Balança</button>
+  <button data-aba="historico">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Histórico<span class="badge" id="badge"></span></button>
+  <button data-aba="fornecedores">
+    <svg viewBox="0 0 24 24"><path d="M3 20V9l9-5 9 5v11M9 20v-6h6v6"/></svg>Fornecedores</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+<div id="modalRaiz"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- armazenamento local ---------- */
+var CHAVE='peso_liquido_v1';
+function carregar(){
+  try{var d=JSON.parse(localStorage.getItem(CHAVE));if(d&&d.pesagens&&d.fornecedores)return d;}catch(e){}
+  return {pesagens:[],fornecedores:[]};
+}
+var db=carregar();
+var avisouFalha=false;
+function gravar(){
+  try{localStorage.setItem(CHAVE,JSON.stringify(db));}
+  catch(e){if(!avisouFalha){avisouFalha=true;toast('Não foi possível salvar neste navegador.');}}
+}
+
+/* ---------- utilitários ---------- */
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function num(s){var t=String(s==null?'':s).trim();if(t.indexOf(',')>=0)t=t.replace(/\./g,'').replace(',','.');var n=parseFloat(t);return isFinite(n)?n:0;}
+function paraKg(v,u){return u==='g'?v/1000:v;}
+function fmt(n,d){d=d==null?3:d;return n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});}
+function kg(n){return fmt(n,3)+' kg';}
+function pct(n){return fmt(n,1)+'%';}
+function valorTara(v,u){return u==='g'?fmt(v,v%1?1:0).replace(/,0$/,'')+' g':fmt(v,3)+' kg';}
+function dataHora(t){var d=new Date(t);return d.toLocaleDateString('pt-BR')+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});}
+function nomeForn(n){return n?n:'Sem fornecedor';}
+function mesmoNome(a,b){return a.trim().toLowerCase()===b.trim().toLowerCase();}
+var toastT;
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on');},2200);}
+function copiar(texto){
+  function plano(){
+    var ta=document.createElement('textarea');ta.value=texto;ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';
+    document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,texto.length);
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);return ok;
+  }
+  if(navigator.clipboard&&window.isSecureContext){
+    navigator.clipboard.writeText(texto).then(function(){toast('Copiado');},function(){toast(plano()?'Copiado':'Não foi possível copiar');});
+  }else{toast(plano()?'Copiado':'Não foi possível copiar');}
+}
+
+/* ---------- cálculo ---------- */
+function calcular(p){
+  var tCx=p.cx.q*paraKg(p.cx.v,p.cx.u);
+  var tEm=p.em.q*paraKg(p.em.v,p.em.u);
+  var liq=p.bruto-tCx-tEm;
+  return {bruto:p.bruto,tCx:tCx,tEm:tEm,desc:tCx+tEm,liq:liq,rend:p.bruto>0?liq/p.bruto*100:0};
+}
+function agregar(lista){
+  var a={n:lista.length,bruto:0,tCx:0,tEm:0,qCx:0,qEm:0,liq:0};
+  lista.forEach(function(p){var c=calcular(p);a.bruto+=c.bruto;a.tCx+=c.tCx;a.tEm+=c.tEm;a.liq+=c.liq;a.qCx+=p.cx.q;a.qEm+=p.em.q;});
+  a.desc=a.tCx+a.tEm;a.rend=a.bruto>0?a.liq/a.bruto*100:0;return a;
+}
+
+/* ---------- aba Balança ---------- */
+function lerForm(){
+  return {
+    fornecedor:$('fornecedor').value.trim(),
+    mercadoria:$('mercadoria').value.trim(),
+    bruto:num($('bruto').value),
+    cx:{v:num($('cxV').value),u:$('cxU').value,q:Math.max(0,Math.floor(num($('cxQ').value)))},
+    em:{v:num($('emV').value),u:$('emU').value,q:Math.max(0,Math.floor(num($('emQ').value)))}
+  };
+}
+function linhaTara(t,rot){return t.q+' × '+valorTara(t.v,t.u);}
+function resumoPesagem(p){
+  var c=calcular(p);
+  return '⚖️ Pesagem — '+nomeForn(p.fornecedor)+(p.mercadoria?' ('+p.mercadoria+')':'')+'\n'+
+    'Peso bruto: '+kg(c.bruto)+'\n'+
+    'Caixas: '+linhaTara(p.cx)+' = '+kg(c.tCx)+'\n'+
+    'Embalagens: '+linhaTara(p.em)+' = '+kg(c.tEm)+'\n'+
+    'Total descontado: '+kg(c.desc)+' ('+pct(c.bruto>0?c.desc/c.bruto*100:0)+' do bruto)\n'+
+    '✅ Líquido final: '+kg(c.liq)+' ('+fmt(c.liq*1000,0)+' g) — rendimento '+pct(c.rend);
+}
+function atualizarBalanca(){
+  var p=lerForm(),c=calcular(p);
+  var painel=$('painel'),vazio=p.bruto<=0;
+  painel.classList.toggle('neg',!vazio&&c.liq<0);
+  painel.classList.toggle('aviso',vazio);
+  if(vazio){$('pLiq').textContent='0,000 kg';$('pGr').textContent='0 g';$('pRend').textContent='Aguardando peso';}
+  else if(c.liq<0){$('pLiq').textContent=kg(c.liq);$('pGr').textContent=fmt(c.liq*1000,0)+' g';$('pRend').textContent='Taras maiores que o peso bruto';}
+  else{$('pLiq').textContent=kg(c.liq);$('pGr').textContent=fmt(c.liq*1000,0)+' g';$('pRend').textContent='Rendimento '+pct(c.rend);}
+  $('tCxTot').textContent=p.cx.q&&p.cx.v?kg(c.tCx):'';
+  $('tEmTot').textContent=p.em.q&&p.em.v?kg(c.tEm):'';
+  $('bBruto').textContent=fmt(c.bruto,3);$('bCx').textContent=fmt(c.tCx,3);$('bEm').textContent=fmt(c.tEm,3);
+  var r=vazio?0:Math.max(0,Math.min(100,c.rend));
+  $('barra').style.width=r+'%';
+  $('legBarra').textContent='Mercadoria: '+pct(r)+' do peso bruto';
+  $('conta').innerHTML=
+    '<div><span>Peso bruto</span><span>'+kg(c.bruto)+'</span></div>'+
+    '<div><span>Tara das caixas ('+esc(linhaTara(p.cx))+')</span><span>− '+kg(c.tCx)+'</span></div>'+
+    '<div><span>Tara das embalagens ('+esc(linhaTara(p.em))+')</span><span>− '+kg(c.tEm)+'</span></div>'+
+    '<div><span>Total descontado ('+pct(c.bruto>0?c.desc/c.bruto*100:0)+')</span><span>'+kg(c.desc)+'</span></div>'+
+    '<div><span>Peso líquido final</span><span>'+kg(c.liq)+'</span></div>';
+}
+function salvarPesagem(){
+  var p=lerForm(),c=calcular(p);
+  if(p.bruto<=0){toast('Digite o peso bruto antes de salvar.');return;}
+  if(c.liq<0){toast('As taras passam do peso bruto. Confira os valores.');return;}
+  p.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);p.t=Date.now();
+  db.pesagens.unshift(p);
+  if(p.fornecedor&&!db.fornecedores.some(function(f){return mesmoNome(f.nome,p.fornecedor);}))db.fornecedores.push({nome:p.fornecedor,base:0});
+  gravar();$('bruto').value='';atualizarBalanca();renderTudo();
+  toast('Pesagem salva');
+}
+function limparTudo(){
+  ['fornecedor','mercadoria','bruto','cxV','emV'].forEach(function(i){$(i).value='';});
+  $('cxQ').value='0';$('emQ').value='0';$('cxU').value='kg';$('emU').value='g';
+  atualizarBalanca();
+}
+
+/* ---------- relatórios ---------- */
+function textoRelatorio(lista,titulo,estilo,periodo){
+  var a=agregar(lista),agora=dataHora(Date.now());
+  if(estilo==='resumido'){
+    return '📦 *Recebimento — '+titulo+'*\n📅 '+agora+'\n⚖️ Pesagens: '+a.n+'\n'+
+      'Peso bruto: '+kg(a.bruto)+'\nDescontado: '+kg(a.desc)+'\n📊 Rendimento: '+pct(a.rend)+'\n\n✅ *Líquido final: '+kg(a.liq)+'*';
+  }
+  var s='📦 *RECEBIMENTO — '+titulo+'*\n📅 '+agora+'\n⚖️ Pesagens: '+a.n+'\n\n';
+  if(a.n>1){
+    lista.slice().reverse().forEach(function(p,i){
+      var c=calcular(p);
+      s+=(i+1)+') '+dataHora(p.t)+(p.mercadoria?' · '+p.mercadoria:'')+'\n    bruto '+kg(c.bruto)+' → líquido '+kg(c.liq)+'\n';
+    });
+    s+='\n';
+  }else if(a.n===1&&lista[0].mercadoria){s+='🏷️ Mercadoria: '+lista[0].mercadoria+'\n\n';}
+  s+='Peso bruto total: *'+kg(a.bruto)+'*\n'+
+     '📥 Caixas ('+a.qCx+' un): '+kg(a.tCx)+'\n'+
+     '🧺 Embalagens ('+a.qEm+' un): '+kg(a.tEm)+'\n'+
+     '📉 Total descontado: '+kg(a.desc)+' ('+pct(a.bruto>0?a.desc/a.bruto*100:0)+')\n'+
+     '📊 Rendimento: '+pct(a.rend)+'\n\n✅ *LÍQUIDO FINAL: '+kg(a.liq)+'*';
+  return s;
+}
+function abrirModal(html){
+  var raiz=$('modalRaiz');
+  raiz.innerHTML='<div class="fundo-modal" id="fundoModal"><div class="modal" role="dialog" aria-modal="true">'+html+'</div></div>';
+  $('fundoModal').addEventListener('click',function(e){if(e.target.id==='fundoModal')fecharModal();});
+}
+function fecharModal(){$('modalRaiz').innerHTML='';}
+function abrirRelatorio(lista,titulo){
+  if(!lista.length){toast('Não há pesagens para o relatório.');return;}
+  var estilo='detalhado';
+  abrirModal('<h3>Relatório — '+esc(titulo)+'</h3>'+
+    '<div class="seg"><button data-e="detalhado" class="on">Detalhado</button><button data-e="resumido">Resumido</button></div>'+
+    '<pre class="relato" id="relTxt"></pre>'+
+    '<div class="botoes"><button id="relCopiar">Copiar</button><button class="p" id="relZap">WhatsApp</button></div>'+
+    '<div class="botoes"><button id="relFechar">Fechar</button></div>');
+  function pintar(){$('relTxt').textContent=textoRelatorio(lista,titulo,estilo);}
+  pintar();
+  document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){
+    estilo=b.dataset.e;document.querySelectorAll('.seg button').forEach(function(x){x.classList.toggle('on',x===b);});pintar();
+  });});
+  $('relCopiar').addEventListener('click',function(){copiar($('relTxt').textContent);});
+  $('relZap').addEventListener('click',function(){
+    var url='https://wa.me/?text='+encodeURIComponent($('relTxt').textContent);
+    var w=null;try{w=window.open(url,'_blank');}catch(e){}
+    if(!w)window.location.href=url;
+  });
+  $('relFechar').addEventListener('click',fecharModal);
+}
+
+/* ---------- Histórico ---------- */
+function inicioDoDia(t){var d=new Date(t);d.setHours(0,0,0,0);return d.getTime();}
+function filtrarHistorico(){
+  var q=$('busca').value.trim().toLowerCase(),fd=$('fData').value,ff=$('fForn').value;
+  var hoje=inicioDoDia(Date.now()),dia=86400000;
+  return db.pesagens.filter(function(p){
+    if(ff&&!mesmoNome(p.fornecedor||'',ff))return false;
+    if(fd==='hoje'&&p.t<hoje)return false;
+    if(fd==='ontem'&&(p.t<hoje-dia||p.t>=hoje))return false;
+    if(fd==='7'&&p.t<hoje-6*dia)return false;
+    if(fd==='30'&&p.t<hoje-29*dia)return false;
+    if(q){
+      var ddmm=new Date(p.t).toLocaleDateString('pt-BR').slice(0,5);
+      var alvo=((p.fornecedor||'')+' '+(p.mercadoria||'')+' '+ddmm+' '+new Date(p.t).toLocaleDateString('pt-BR')).toLowerCase();
+      if(alvo.indexOf(q)<0)return false;
+    }
+    return true;
+  });
+}
+function renderHistorico(){
+  var sel=$('fForn'),atual=sel.value;
+  var nomes=[];db.pesagens.forEach(function(p){if(p.fornecedor&&!nomes.some(function(n){return mesmoNome(n,p.fornecedor);}))nomes.push(p.fornecedor);});
+  nomes.sort(function(a,b){return a.localeCompare(b,'pt-BR');});
+  sel.innerHTML='<option value="">Todos os fornecedores</option>'+nomes.map(function(n){return '<option value="'+esc(n)+'">'+esc(n)+'</option>';}).join('');
+  sel.value=nomes.some(function(n){return n===atual;})?atual:'';
+  var lista=filtrarHistorico(),a=agregar(lista);
+  $('hTotal').className='painel aviso';
+  $('hTotal').innerHTML='<div class="rot">'+a.n+(a.n===1?' pesagem encontrada':' pesagens encontradas')+'</div>'+
+    '<div class="grande">'+kg(a.liq)+'</div><div class="linha"><span>Líquido somado</span><span>Bruto '+kg(a.bruto)+'</span></div>';
+  if(!lista.length){
+    $('hLista').innerHTML='<div class="vazio">'+(db.pesagens.length?'Nenhuma pesagem com esses filtros.':'Nenhuma pesagem salva ainda.<br>Faça uma pesagem na aba Balança e toque em Salvar.')+'</div>';
+  }else{
+    $('hLista').innerHTML=lista.map(function(p){
+      var c=calcular(p);
+      return '<div class="item" data-id="'+p.id+'">'+
+        '<div class="cab"><b>'+esc(nomeForn(p.fornecedor))+'</b><span>'+dataHora(p.t)+'</span></div>'+
+        (p.mercadoria?'<div class="merc">'+esc(p.mercadoria)+'</div>':'')+
+        '<div class="liq">'+kg(c.liq)+'</div>'+
+        '<div class="miudo">Bruto '+kg(c.bruto)+' · Caixas '+esc(linhaTara(p.cx))+' · Embalagens '+esc(linhaTara(p.em))+'<br>Descontado '+kg(c.desc)+' · Rendimento '+pct(c.rend)+'</div>'+
+        '<div class="botoes"><button data-a="copiar">Copiar</button><button data-a="relatorio">Relatório</button><button class="perigo" data-a="excluir">Excluir</button></div></div>';
+    }).join('');
+  }
+  var b=$('badge');b.textContent=db.pesagens.length>99?'99+':db.pesagens.length;b.style.display=db.pesagens.length?'flex':'none';
+}
+
+/* ---------- Fornecedores ---------- */
+function listaFornecedores(){
+  var lista=db.fornecedores.slice();
+  db.pesagens.forEach(function(p){if(p.fornecedor&&!lista.some(function(f){return mesmoNome(f.nome,p.fornecedor);}))lista.push({nome:p.fornecedor,base:0});});
+  lista.sort(function(a,b){return a.nome.localeCompare(b.nome,'pt-BR');});
+  return lista;
+}
+function pesagensDe(f){return db.pesagens.filter(function(p){return p.fornecedor&&mesmoNome(p.fornecedor,f.nome)&&p.t>f.base;});}
+function renderFornecedores(){
+  var lista=listaFornecedores();
+  $('listaForn').innerHTML=lista.map(function(f){return '<option value="'+esc(f.nome)+'">';}).join('');
+  if(!lista.length){$('fLista').innerHTML='<div class="vazio">Nenhum fornecedor cadastrado.<br>Toque em Novo fornecedor ou salve uma pesagem com o nome de quem entregou.</div>';return;}
+  var abertos={};document.querySelectorAll('details.forn[open]').forEach(function(d){abertos[d.dataset.nome]=1;});
+  $('fLista').innerHTML=lista.map(function(f){
+    var ps=pesagensDe(f),a=agregar(ps);
+    return '<details class="forn" data-nome="'+esc(f.nome)+'"'+(abertos[f.nome]?' open':'')+'><summary><div><b>'+esc(f.nome)+'</b>'+
+      '<small>'+a.n+(a.n===1?' pesagem':' pesagens')+' · '+a.qCx+' caixas · '+a.qEm+' embalagens</small></div><span class="seta">›</span></summary>'+
+      '<div class="corpo"><div class="painel aviso" style="margin:0 0 10px"><div class="rot">Líquido acumulado</div><div class="grande">'+kg(a.liq)+'</div>'+
+      '<div class="linha"><span>Bruto '+kg(a.bruto)+'</span><span>Taras '+kg(a.desc)+'</span></div></div>'+
+      (ps.length?ps.map(function(p){var c=calcular(p);return '<div class="sub"><b>'+dataHora(p.t)+'</b>'+(p.mercadoria?' · '+esc(p.mercadoria):'')+'<br>Bruto '+kg(c.bruto)+' → líquido '+kg(c.liq)+'</div>';}).join(''):'<div class="sub">Sem pesagens acumuladas.</div>')+
+      '<div class="botoes"><button class="p" data-a="relatorio">Gerar relatório</button><button class="perigo" data-a="zerar">Zerar</button></div></div></details>';
+  }).join('');
+}
+function novoFornecedor(){
+  abrirModal('<h3>Novo fornecedor</h3><label class="campo">Nome<input id="nfNome" autocomplete="off" autocapitalize="words" placeholder="Nome do fornecedor"></label>'+
+    '<div class="botoes"><button id="nfCancela">Cancelar</button><button class="p" id="nfOk">Cadastrar</button></div>');
+  setTimeout(function(){$('nfNome').focus();},50);
+  $('nfCancela').addEventListener('click',fecharModal);
+  $('nfOk').addEventListener('click',function(){
+    var n=$('nfNome').value.trim();
+    if(!n){toast('Digite o nome do fornecedor.');return;}
+    if(listaFornecedores().some(function(f){return mesmoNome(f.nome,n);})){toast('Esse fornecedor já está cadastrado.');return;}
+    db.fornecedores.push({nome:n,base:0});gravar();fecharModal();renderTudo();toast('Fornecedor cadastrado');
+  });
+}
+
+/* ---------- eventos ---------- */
+function renderTudo(){renderHistorico();renderFornecedores();}
+document.querySelectorAll('nav button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('nav button').forEach(function(x){x.classList.toggle('ativa',x===b);});
+    document.querySelectorAll('.aba').forEach(function(s){s.classList.toggle('ativa',s.id==='aba-'+b.dataset.aba);});
+    document.querySelector('main').scrollTop=0;
+  });
+});
+['fornecedor','mercadoria','bruto','cxV','cxU','cxQ','emV','emU','emQ'].forEach(function(i){$(i).addEventListener('input',atualizarBalanca);$(i).addEventListener('change',atualizarBalanca);});
+document.querySelectorAll('.qtd button').forEach(function(b){b.addEventListener('click',function(){
+  var el=$(b.dataset.alvo);el.value=Math.max(0,Math.floor(num(el.value))+Number(b.dataset.passo));atualizarBalanca();
+});});
+$('btSalvar').addEventListener('click',salvarPesagem);
+$('btCopiar').addEventListener('click',function(){copiar(resumoPesagem(lerForm()));});
+$('btLimpar').addEventListener('click',limparTudo);
+['busca','fData','fForn'].forEach(function(i){$(i).addEventListener('input',renderHistorico);$(i).addEventListener('change',renderHistorico);});
+$('hLista').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-a]');if(!b)return;
+  var id=b.closest('.item').dataset.id,p=db.pesagens.filter(function(x){return x.id===id;})[0];if(!p)return;
+  if(b.dataset.a==='copiar')copiar(resumoPesagem(p));
+  else if(b.dataset.a==='relatorio')abrirRelatorio([p],nomeForn(p.fornecedor));
+  else if(b.dataset.a==='excluir'&&confirm('Excluir esta pesagem?')){
+    db.pesagens=db.pesagens.filter(function(x){return x.id!==id;});gravar();renderTudo();toast('Pesagem excluída');
+  }
+});
+$('fLista').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-a]');if(!b)return;
+  var nome=b.closest('details').dataset.nome;
+  var f=listaFornecedores().filter(function(x){return x.nome===nome;})[0];if(!f)return;
+  if(b.dataset.a==='relatorio')abrirRelatorio(pesagensDe(f),f.nome);
+  else if(b.dataset.a==='zerar'&&confirm('Zerar o acumulado de '+f.nome+'? As pesagens continuam no Histórico.')){
+    var reg=db.fornecedores.filter(function(x){return mesmoNome(x.nome,f.nome);})[0];
+    if(reg)reg.base=Date.now();else db.fornecedores.push({nome:f.nome,base:Date.now()});
+    gravar();renderTudo();toast('Acumulado zerado');
+  }
+});
+$('btNovoForn').addEventListener('click',novoFornecedor);
+
+/* ---------- dica de instalação no iPhone ---------- */
+(function(){
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var instalado=window.navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+  var dispensada=false;try{dispensada=localStorage.getItem('peso_dica')==='1';}catch(e){}
+  if(ios&&!instalado&&!dispensada)$('dica').style.display='flex';
+  $('fechaDica').addEventListener('click',function(){$('dica').style.display='none';try{localStorage.setItem('peso_dica','1');}catch(e){}});
+})();
+
+/* ---------- offline ---------- */
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
+}
+
+atualizarBalanca();renderTudo();
+})();
+</script>
+</body>
+</html>
