@@ -8,7 +8,7 @@ Desconta automaticamente a tara de caixas e embalagens, organiza as pesagens por
 
 [![Baixar APK](https://img.shields.io/badge/⬇_Baixar_APK-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Hernock/PARRAPP/releases/download/apk-latest/PesoLiquido.apk)
 
-[Página de downloads](https://github.com/Hernock/PARRAPP/releases/tag/apk-latest) · Android 7.0 ou superior
+[Site do app](https://hernock.github.io/PARRAPP/) · [Página de downloads](https://github.com/Hernock/PARRAPP/releases/tag/apk-latest) · Android 7.0 ou superior
 
 </div>
 
