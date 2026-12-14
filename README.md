@@ -79,7 +79,7 @@ O APK sai em `app/build/outputs/apk/debug/`.
 
 ## Aviso
 
-Este APK é uma versão de teste (debug), assinada com uma chave de depuração. É adequado para uso pessoal e distribuição direta, mas não para publicação na Play Store.
+Versão 1.0
 
 ---
 
